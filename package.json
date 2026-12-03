@@ -1,0 +1,33 @@
+{
+  "name": "perp-futures-calc",
+  "version": "1.0.0",
+  "description": "Zero-dependency USDⓈ-M perpetual futures PnL, ROE, break-even, and isolated/tiered liquidation price calculator (ESM + CLI).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "perp-calc": "./bin/cli.mjs"
+  },
+  "keywords": [
+    "perpetual-futures",
+    "liquidation-price",
+    "crypto",
+    "pnl-calculator",
+    "roe",
+    "binance-futures",
+    "hyperliquid",
+    "trading-math"
+  ],
+  "homepage": "https://holdwins.com/en/futures-calculator/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dalangdalang934/perp-futures-calc.git"
+  },
+  "author": "HoldWins (https://holdwins.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
