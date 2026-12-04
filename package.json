@@ -10,6 +10,12 @@
   "bin": {
     "perp-calc": "./bin/cli.mjs"
   },
+  "files": [
+    "src/index.mjs",
+    "bin/cli.mjs",
+    "README.md",
+    "LICENSE"
+  ],
   "keywords": [
     "perpetual-futures",
     "liquidation-price",

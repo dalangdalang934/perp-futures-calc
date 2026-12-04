@@ -1,0 +1,46 @@
+[project]
+name = "perp-futures-calc"
+version = "1.0.0"
+description = "Zero-dependency exact Decimal calculator for USDⓈ-M perpetual futures PnL, ROE%, break-even price, and isolated/tiered liquidation price."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "HoldWins", email = "ops@holdwins.com" }
+]
+keywords = [
+  "perpetual-futures",
+  "liquidation-price",
+  "pnl-calculator",
+  "roe",
+  "crypto",
+  "trading-math",
+  "hyperliquid",
+  "binance-futures"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business :: Financial :: Investment",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed"
+]
+
+[project.scripts]
+perp-calc = "perp_futures_calc.cli:main"
+
+[project.urls]
+Homepage = "https://holdwins.com/en/futures-calculator/"
+"Live Web Calculator (EN)" = "https://holdwins.com/en/futures-calculator/"
+"在线合约计算器 (中文)" = "https://holdwins.com/futures-calculator/"
+"Formula Derivation" = "https://holdwins.com/guides/binance-futures-pnl-liquidation-calc/"
+Documentation = "https://dalangdalang934.github.io/perp-futures-calc/"
+Repository = "https://github.com/dalangdalang934/perp-futures-calc"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.12.0"]
+build-backend = "uv_build"

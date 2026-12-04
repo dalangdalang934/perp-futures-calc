@@ -1,10 +1,41 @@
 # perp-futures-calc
 
-Zero-dependency JavaScript (ESM + CLI) library for **USDⓈ-M perpetual futures** position math: gross/net PnL, ROE%, round-trip maker/taker fees, fee-adjusted break-even price, and isolated liquidation price (supporting both flat tier-1 maintenance margin rates and exchange maintenance brackets).
+Zero-dependency **Python (`decimal.Decimal`)** & **JavaScript (ESM)** library + CLI for **USDⓈ-M perpetual futures** position math: gross/net PnL, ROE%, round-trip maker/taker fees, fee-adjusted break-even price, and isolated liquidation price (supporting both flat tier-1 maintenance margin rates and exchange maintenance brackets).
 
 - **Live Web Calculator (English)**: [https://holdwins.com/en/futures-calculator/](https://holdwins.com/en/futures-calculator/)
 - **在线永续合约计算器（中文版）**: [https://holdwins.com/futures-calculator/](https://holdwins.com/futures-calculator/)
 - **Formula Derivation & Worked Examples**: [合约收益率与爆仓价公式推导](https://holdwins.com/guides/binance-futures-pnl-liquidation-calc/)
+
+---
+
+## Installation (Python / PyPI)
+
+```bash
+pip install perp-futures-calc
+```
+
+```python
+from perp_futures_calc import calculate_perp_position
+
+res = calculate_perp_position(
+    side="long",
+    entry_price="100000",
+    exit_price="105000",
+    leverage="10",
+    margin="1000",
+    fee_rate="0.0005",        # 0.05% taker fee per side
+    maint_margin_rate="0.004" # 0.40% tier-1 maintenance margin
+)
+
+print(f"Liquidation Price: {res.liquidation_price:.2f} USDT (-{res.liquidation_distance_pct:.2f}%)")
+print(f"Break-Even Price:  {res.break_even_price:.2f} USDT")
+print(f"Net PnL (ROE):     {res.net_pnl:.2f} USDT ({res.net_roe_pct:.2f}%)")
+```
+
+CLI (`perp-calc`):
+```bash
+perp-calc --side long --entry 100000 --exit 105000 --leverage 10 --margin 1000 --fee 0.05 --mmr 0.4
+```
 
 ---
 
