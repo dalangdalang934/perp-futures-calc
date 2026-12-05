@@ -1,6 +1,6 @@
 [project]
 name = "perp-futures-calc"
-version = "1.0.0"
+version = "1.1.0"
 description = "Zero-dependency exact Decimal calculator for USDⓈ-M perpetual futures PnL, ROE%, break-even price, and isolated/tiered liquidation price."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -34,6 +34,7 @@ classifiers = [
 perp-calc = "perp_futures_calc.cli:main"
 
 [project.urls]
+"Go Reference (pkg.go.dev)" = "https://pkg.go.dev/github.com/dalangdalang934/perp-futures-calc"
 Homepage = "https://holdwins.com/en/futures-calculator/"
 "Live Web Calculator (EN)" = "https://holdwins.com/en/futures-calculator/"
 "在线合约计算器 (中文)" = "https://holdwins.com/futures-calculator/"

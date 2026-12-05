@@ -148,3 +148,20 @@ node ./bin/cli.mjs --side long --entry 100000 --exit 105000 --leverage 10 --marg
 ## License
 
 MIT © [HoldWins](https://holdwins.com)
+
+---
+
+## Go Module Installation (`pkg.go.dev`)
+
+```bash
+go get github.com/dalangdalang934/perp-futures-calc@latest
+```
+
+```go
+import "perpcalc" // github.com/dalangdalang934/perp-futures-calc
+
+res, _ := perpcalc.Calculate(perpcalc.Input{Side: "long", EntryPrice: 100000, ExitPrice: 105000, Leverage: 10, Margin: 1000, FeeRate: 0.0005, MaintMarginRate: 0.004})
+```
+
+- **Go Module (`pkg.go.dev`)**: [https://pkg.go.dev/github.com/dalangdalang934/perp-futures-calc](https://pkg.go.dev/github.com/dalangdalang934/perp-futures-calc)
+- **Fee & Rebate Math**: [Binance Futures & Spot Fee Guide (EN)](https://holdwins.com/en/guides/binance-fee-guide/) · [合约新手指南](https://holdwins.com/guides/binance-futures-beginner-guide/)
