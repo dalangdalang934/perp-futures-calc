@@ -1,0 +1,45 @@
+{
+  "title": "perp-futures-calc v1.1.1: Zero-Dependency USDⓈ-M Perpetual Futures Liquidation, ROE & Average-Down Math",
+  "upload_type": "software",
+  "description": "<p>Zero-dependency polyglot (Python, Go, JavaScript) reference library for USDⓈ-M perpetual futures gross/net PnL, return on margin (ROE%), round-trip maker/taker fee break-even price, tiered maintenance-margin isolated liquidation price, and harmonic-mean equal-dollar average-down (DCA) capital solving.</p><p><strong>Interactive 12-Language Web Calculators (Zero-Login Browser Execution):</strong></p><ul><li><a href=\"https://holdwins.com/en/futures-calculator/\">Perpetual Futures PnL, ROE &amp; Liquidation Calculator (English)</a></li><li><a href=\"https://holdwins.com/futures-calculator/\">永续合约强平与收益率计算器 (简体中文)</a> · <a href=\"https://holdwins.com/zh-tw/futures-calculator/\">永續合約強平計算機 (繁體中文)</a></li><li><a href=\"https://holdwins.com/ja/futures-calculator/\">無期限先物ロスカット計算機 (日本語)</a> · <a href=\"https://holdwins.com/ko/futures-calculator/\">선물 수익률·청산가격 계산기 (한국어)</a></li><li><a href=\"https://holdwins.com/vi/futures-calculator/\">Máy tính thanh lý Futures (Tiếng Việt)</a> · <a href=\"https://holdwins.com/ru/futures-calculator/\">Калькулятор ликвидации фьючерсов (Русский)</a></li><li><a href=\"https://holdwins.com/id/futures-calculator/\">Kalkulator Likuidasi Futures (Indonesia)</a> · <a href=\"https://holdwins.com/ar/futures-calculator/\">حاسبة العقود الآجلة والتصفية (العربية)</a></li><li><a href=\"https://holdwins.com/en/average-down-calculator/\">Spot &amp; Futures Average-Down DCA Solver</a> · <a href=\"https://holdwins.com/ko/average-down-calculator/\">코인·주식 물타기 계산기</a> · <a href=\"https://holdwins.com/ja/average-down-calculator/\">ナンピン平均単価計算機</a></li></ul>",
+  "creators": [
+    {
+      "name": "HoldWins Quant Engineering"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "perpetual futures",
+    "liquidation price",
+    "quantitative finance",
+    "cryptocurrency",
+    "average down calculator",
+    "bitcoin"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://holdwins.com/en/futures-calculator/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/en/average-down-calculator/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/ko/average-down-calculator/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://holdwins.com/ja/average-down-calculator/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://www.npmjs.com/package/perp-futures-calc",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://pypi.org/project/perp-futures-calc/",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
