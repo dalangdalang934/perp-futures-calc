@@ -2,15 +2,18 @@
 
 Zero-dependency **Python (`decimal.Decimal`)** & **JavaScript (ESM)** library + CLI for **USDⓈ-M perpetual futures** position math: gross/net PnL, ROE%, round-trip maker/taker fees, fee-adjusted break-even price, and isolated liquidation price (supporting both flat tier-1 maintenance margin rates and exchange maintenance brackets).
 
-- **Live Web Calculator (English)**: [https://holdwins.com/en/futures-calculator/](https://holdwins.com/en/futures-calculator/)
-- **在线永续合约计算器（中文版）**: [https://holdwins.com/futures-calculator/](https://holdwins.com/futures-calculator/)
+- **Live Web Calculator (7 Languages)**: [English](https://holdwins.com/en/futures-calculator/) · [简体中文](https://holdwins.com/futures-calculator/) · [繁體中文](https://holdwins.com/zh-tw/futures-calculator/) · [日本語](https://holdwins.com/ja/futures-calculator/) · [Español](https://holdwins.com/es/futures-calculator/) · [Português](https://holdwins.com/pt/futures-calculator/) · [Türkçe](https://holdwins.com/tr/futures-calculator/)
+- **Average-Down & Target-Cost Solver**: [English](https://holdwins.com/en/average-down-calculator/) · [补仓均价计算器](https://holdwins.com/average-down-calculator/) · [日本語ナンピン計算機](https://holdwins.com/ja/average-down-calculator/) · [Español](https://holdwins.com/es/average-down-calculator/) · [Português](https://holdwins.com/pt/average-down-calculator/) · [Türkçe](https://holdwins.com/tr/average-down-calculator/)
+- **Live Bitcoin `ahr999` 200D DCA & Cycle-Top Chart**: [English](https://holdwins.com/en/ahr999/) · [中文看板](https://holdwins.com/ahr999/) · [日本語](https://holdwins.com/ja/ahr999/)
 - **Formula Derivation & Worked Examples**: [合约收益率与爆仓价公式推导](https://holdwins.com/guides/binance-futures-pnl-liquidation-calc/)
 
 ---
 
-## Installation (Python / PyPI)
+## Installation (JavaScript / npm & Python / PyPI)
 
 ```bash
+npm install perp-futures-calc
+# or Python:
 pip install perp-futures-calc
 ```
 
