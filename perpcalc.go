@@ -1,12 +1,30 @@
 // Package perpcalc provides zero-dependency USDⓈ-M perpetual futures PnL, ROE%,
-// round-trip maker/taker fees, fee-adjusted break-even price, and isolated
-// liquidation price calculation.
+// round-trip maker/taker fees, fee-adjusted break-even price, isolated
+// liquidation price, and average-down cost-basis calculation.
 //
-// Live interactive calculators & formula derivation:
-//   - https://holdwins.com/en/futures-calculator/ (English Web Calculator)
-//   - https://holdwins.com/futures-calculator/ (在线合约计算器)
-//   - https://holdwins.com/guides/binance-futures-pnl-liquidation-calc/
-//   - https://holdwins.com/en/guides/binance-fee-guide/
+// Live interactive calculators, 12-locale DCA solvers & fee-rebate references:
+//   - https://holdwins.com/en/futures-calculator/ (English Futures Calculator)
+//   - https://holdwins.com/futures-calculator/ (永续合约强平与盈亏计算器)
+//   - https://holdwins.com/zh-tw/futures-calculator/ (永續合約爆倉價計算機)
+//   - https://holdwins.com/ja/futures-calculator/ (先物ロスカット計算機)
+//   - https://holdwins.com/ko/futures-calculator/ (선물 청산가·수익률 계산기)
+//   - https://holdwins.com/tr/futures-calculator/ (Vadeli İşlem Hesaplayıcı)
+//   - https://holdwins.com/average-down-calculator/ (现货与合约补仓解套均价计算器)
+//   - https://holdwins.com/zh-tw/average-down-calculator/ (現貨與合約攤平計算機)
+//   - https://holdwins.com/en/average-down-calculator/ (Crypto & Stock Average-Down Calculator)
+//   - https://holdwins.com/ja/average-down-calculator/ (仮想通貨・株 ナンピン計算機)
+//   - https://holdwins.com/ko/average-down-calculator/ (코인·주식 물타기 평단가 계산기)
+//   - https://holdwins.com/pt/average-down-calculator/ (Calculadora de Preço Médio)
+//   - https://holdwins.com/es/average-down-calculator/ (Calculadora Promediar a la Baja)
+//   - https://holdwins.com/vi/average-down-calculator/ (Máy tính trung bình giá DCA)
+//   - https://holdwins.com/ru/average-down-calculator/ (Калькулятор усреднения позиции)
+//   - https://holdwins.com/id/average-down-calculator/ (Kalkulator Average Down)
+//   - https://holdwins.com/ar/average-down-calculator/ (حاسبة متوسط التكلفة DCA)
+//   - https://holdwins.com/en/exchange-rebates/ (20% Fee Rebate & BNB Deduction Calculator)
+//   - https://holdwins.com/zh-tw/exchange-rebates/ (交易所手續費 20% 返傭試算)
+//   - https://holdwins.com/en/guides/binance-bind-referral-code-existing-account/
+//   - https://holdwins.com/zh-tw/guides/binance-bind-referral-code/
+//   - https://holdwins.com/guides/binance-bind-referral-code-old-account/
 package perpcalc
 
 import (
@@ -115,4 +133,21 @@ func Calculate(in Input) (Result, error) {
 		LiquidationDistancePct: liqDist,
 		Liquidated:             liquidated,
 	}, nil
+}
+
+
+// AverageDownCostBasis computes the new weighted entry price and rebound % required to break even.
+func AverageDownCostBasis(qty1, entry1, qty2, entry2, currentPrice float64) (newAvg float64, reboundPct float64, err error) {
+	if qty1 < 0 || qty2 < 0 || (qty1+qty2) <= 0 || entry1 <= 0 || entry2 <= 0 || currentPrice <= 0 {
+		return 0, 0, errors.New("positive prices and non-empty total quantity required")
+	}
+	totalCost := qty1*entry1 + qty2*entry2
+	newAvg = totalCost / (qty1 + qty2)
+	reboundPct = ((newAvg - currentPrice) / currentPrice) * 100.0
+	return newAvg, reboundPct, nil
+}
+
+// StackedEffectiveFee computes multiplicative net trading fee after native-token deduction and referral rebate.
+func StackedEffectiveFee(baseFee, bnbDiscount, referralRebate float64) float64 {
+	return baseFee * (1.0 - bnbDiscount) * (1.0 - referralRebate)
 }
