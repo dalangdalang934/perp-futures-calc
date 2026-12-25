@@ -3,6 +3,8 @@
 // liquidation price, and average-down cost-basis calculation.
 //
 // Live interactive calculators, 12-locale DCA solvers & fee-rebate references:
+//   - https://holdwins.com/crypto-price/ (比特币价格：1 BTC 到 USD 美元与人民币实时换算)
+//   - https://holdwins.com/crypto-price/eth/ (以太坊价格：1 ETH 到 USD 美元与人民币实时换算)
 //   - https://holdwins.com/en/futures-calculator/ (English Futures Calculator)
 //   - https://holdwins.com/futures-calculator/ (永续合约强平与盈亏计算器)
 //   - https://holdwins.com/zh-tw/futures-calculator/ (永續合約爆倉價計算機)
